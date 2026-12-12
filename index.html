@@ -1,0 +1,1503 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture Test — 160 Сұрақ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            blueprint: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Architectural Blueprint subtle grid background */
+    .blueprint-bg {
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .blueprint-bg {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Smooth transitions & custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 blueprint-bg transition-colors duration-200 selection:bg-sky-500 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          <!-- Compass / Architectural Drafting SVG Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0l-5.5 14M12 6l5.5 14M6 15h12M4 20h2m12 0h2" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight">ArchTest</span>
+            <span class="hidden sm:inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">160 Q</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Architecture &amp; Construction English</p>
+        </div>
+      </button>
+
+      <!-- Header Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Дыбыс эффектілері" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="soundOffIcon" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Түнгі / Күндізгі режим" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Home Button when inside quiz -->
+        <button id="headerHomeBtn" onclick="confirmExitQuiz()" class="hidden px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          Басты бет
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="dashboardView" class="space-y-8 animate-fade-slide">
+
+      <!-- Hero & Overall Progress Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 dark:bg-sky-950/80 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60">
+              <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+              Толық база: 160 сұрақ • 4 бөлім (40 сұрақтан)
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Сәулет және құрылыс ағылшын тілі бойынша тест платформасы
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Барлық 160 сұрақ 40 сұрақтан 4 негізгі бөлімге бөлінген. Өзіңізге ыңғайлы режимді таңдап, біліміңізді шыңдаңыз және қатемен жұмыс жасаңыз.
+            </p>
+          </div>
+
+          <!-- Overall Mastery Widget -->
+          <div class="flex-shrink-0 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-700/70 min-w-[250px]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Жалпы меңгеру</span>
+              <span id="overallPercentText" class="font-mono font-bold text-lg text-sky-600 dark:text-sky-400">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+              <div id="overallProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span>Меңгерілді: <strong id="masteredCountText" class="font-mono">0</strong> / 160</span>
+              <button onclick="resetAllProgress()" class="text-rose-500 hover:text-rose-600 font-medium underline underline-offset-2">
+                Тазарту
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Settings Bar -->
+        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Mode Selector: Study vs Exam -->
+          <div class="col-span-1 md:col-span-2 flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60">
+            <button id="modeStudyBtn" onclick="setQuizMode('study')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-sm">
+              Оқу режимі (Жауабы бірден)
+            </button>
+            <button id="modeExamBtn" onclick="setQuizMode('exam')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Емтихан (Соңында + Таймер)
+            </button>
+          </div>
+
+          <!-- Shuffle Questions Toggle -->
+          <label class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer select-none">
+            <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">Сұрақтарды араластыру</span>
+            <input type="checkbox" id="shuffleQuestionsCheck" class="w-4 h-4 accent-sky-600 rounded cursor-pointer" />
+          </label>
+
+          <!-- Shuffle Options Toggle -->
+          <label class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer select-none">
+            <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">Нұсқаларды араластыру</span>
+            <input type="checkbox" id="shuffleOptionsCheck" class="w-4 h-4 accent-sky-600 rounded cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 4 Main Sections Grid (40 Questions Each) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-sky-500"></span>
+            Тест бөлімдері (40 сұрақтан)
+          </h2>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Бөлімді таңдап бастаңыз</span>
+        </div>
+
+        <div id="sectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Special Modes: Marathon, Mistakes, Bookmarks, Search -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Full 160 Marathon -->
+        <button onclick="startSpecialQuiz('all')" class="group text-left p-5 rounded-3xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white shadow-lg shadow-sky-600/15 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-mono font-bold">1–160</span>
+            <svg class="w-6 h-6 text-white/80 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-1">Барлық 160 сұрақ (Марафон)</h3>
+          <p class="text-xs text-sky-100 leading-relaxed">Барлық 4 бөлімді біріктіріп, толық 160 сұрақтан тұратын үлкен сынақ тапсырыңыз.</p>
+        </button>
+
+        <!-- Mistake Review -->
+        <button onclick="startSpecialQuiz('mistakes')" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span id="mistakeBadgeCount" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-xs font-mono font-bold">0 сұрақ</span>
+            <svg class="w-6 h-6 text-rose-500 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Қатемен жұмыс</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Бұған дейін қате жауап берілген сұрақтарды қайта тапсырып, қателерді жойыңыз.</p>
+        </button>
+
+        <!-- Bookmarked Questions -->
+        <button onclick="startSpecialQuiz('bookmarks')" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span id="bookmarkBadgeCount" class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 text-xs font-mono font-bold">0 сұрақ</span>
+            <svg class="w-6 h-6 text-amber-500 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Таңдаулы сұрақтар</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Сақтап қойған қиын немесе маңызды сұрақтар бойынша жеке жаттығу жасаңыз.</p>
+        </button>
+      </div>
+
+      <!-- Quick Dictionary / Question Explorer -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold">Барлық 160 сұрақ базасы (Іздеу және қарау)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Кез келген сұрақты кілт сөз бойынша тауып, дұрыс жауабын тексере аласыз</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input id="searchInput" oninput="filterQuestionBank()" type="text" placeholder="Сұрақ немесе термин іздеу..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+        <div id="questionBankList" class="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 pr-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden space-y-5 animate-fade-slide">
+
+      <!-- Top Quiz Status Bar -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="quizTitleBadge" class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-bold">
+            1-бөлім
+          </span>
+          <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">
+            Оқу режимі
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5">
+          <!-- Streak Indicator -->
+          <div id="streakBox" class="hidden sm:flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-3 py-1.5 rounded-xl border border-amber-200/60 dark:border-amber-800/50">
+            <span>🔥</span>
+            <span id="streakCount">0</span> қатар
+          </div>
+
+          <!-- Timer -->
+          <div class="flex items-center gap-1.5 font-mono text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl">
+            <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay">00:00</span>
+          </div>
+
+          <!-- Finish Quiz Button -->
+          <button onclick="finishQuiz()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+            Аяқтау
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-300" style="width: 2.5%"></div>
+      </div>
+
+      <!-- Main Quiz Layout: Question Card + Navigator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left / Main Question Card (8 cols) -->
+        <div class="lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+          <!-- Question Meta Header -->
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2">
+              <span id="questionCounterText" class="font-mono text-sm font-bold text-sky-600 dark:text-sky-400">
+                Сұрақ 1 / 40
+              </span>
+              <span id="originalIdBadge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                #1
+              </span>
+            </div>
+
+            <!-- Bookmark Button -->
+            <button id="bookmarkBtn" onclick="toggleCurrentBookmark()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-600 dark:text-slate-300 transition">
+              <svg id="bookmarkIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span id="bookmarkBtnText">Сақтау</span>
+            </button>
+          </div>
+
+          <!-- Question Text -->
+          <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed mb-6">
+            Loading question...
+          </h2>
+
+          <!-- Answer Options List -->
+          <div id="optionsContainer" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Instant Feedback / Explanation Banner (Study Mode) -->
+          <div id="feedbackBanner" class="hidden mt-6 p-4 rounded-2xl border text-sm animate-fade-slide">
+            <div class="flex items-start gap-3">
+              <div id="feedbackIcon" class="mt-0.5 flex-shrink-0"></div>
+              <div>
+                <p id="feedbackTitle" class="font-bold mb-1"></p>
+                <p id="feedbackHint" class="text-xs sm:text-sm opacity-90"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button id="prevBtn" onclick="prevQuestion()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Алдыңғы
+            </button>
+
+            <span class="hidden sm:inline text-xs text-slate-400">
+              Пернетақта: <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">1-4</kbd> жауап, <kbd class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">← →</kbd> өту
+            </span>
+
+            <button id="nextBtn" onclick="nextQuestion()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">
+              <span id="nextBtnText">Келесі</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Palette Navigator (4 cols) -->
+        <div class="lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Сұрақтар картасы</h3>
+            <span id="answeredStatsText" class="text-xs font-mono font-semibold text-slate-500">0 / 40</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span> Ағымдағы</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Дұрыс</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Қате</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span> Белгіленген</span>
+          </div>
+
+          <!-- Grid of Numbers -->
+          <div id="questionNavGrid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS VIEW ==================== -->
+    <section id="resultsView" class="hidden space-y-6 animate-fade-slide">
+
+      <!-- Score Summary Card -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm text-center relative overflow-hidden">
+        <div class="max-w-xl mx-auto space-y-4">
+          <div id="rankBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300">
+            Нәтиже
+          </div>
+
+          <h2 id="resultHeadline" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Тамаша нәтиже!
+          </h2>
+
+          <!-- Big Percentage Circle -->
+          <div class="py-4 flex justify-center">
+            <div class="w-36 h-36 rounded-full border-8 border-sky-500/20 dark:border-sky-400/20 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-800/60 shadow-inner">
+              <span id="finalPercentText" class="text-3xl sm:text-4xl font-mono font-extrabold text-sky-600 dark:text-sky-400">0%</span>
+              <span id="finalFractionText" class="text-xs font-mono font-semibold text-slate-500 mt-1">0 / 40</span>
+            </div>
+          </div>
+
+          <!-- Stat Pills -->
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/50">
+              <div id="resCorrectCount" class="text-xl font-mono font-bold text-emerald-600 dark:text-emerald-400">0</div>
+              <div class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Дұрыс</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/50">
+              <div id="resWrongCount" class="text-xl font-mono font-bold text-rose-600 dark:text-rose-400">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300 font-medium">Қате</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+              <div id="resTimeTaken" class="text-xl font-mono font-bold text-slate-700 dark:text-slate-200">00:00</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Уақыт</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-6 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="retryCurrentQuiz()" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition">
+              Қайта тапсыру
+            </button>
+            <button id="retryMistakesSessionBtn" onclick="retrySessionMistakes()" class="hidden px-5 py-3 rounded-2xl font-semibold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+              Тек қателерін қайталау
+            </button>
+            <button onclick="goHome()" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              Бөлімдерге оралу
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-lg font-bold">Жауаптарды талдау</h3>
+          <div class="flex gap-2">
+            <button onclick="filterReview('all')" id="revFilterAll" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white">Барлығы</button>
+            <button onclick="filterReview('wrong')" id="revFilterWrong" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Тек қателер</button>
+            <button onclick="filterReview('correct')" id="revFilterCorrect" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Дұрыс</button>
+          </div>
+        </div>
+
+        <div id="reviewListContainer" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation / Info Modal (No alert/confirm used) -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-slide">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Ескерту</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          Болдырмау
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white transition">
+          Растау
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // FULL 160 ARCHITECTURE TEST DATABASE (Verbatim from Architecture_ — копия.docx)
+    // =========================================================================
+    const QUESTIONS_DB = [
+      { id: 1, q: "A building containing rooms and workspaces where business and administrative work is performed is an:", options: ["office building", "residence", "hospital", "attic"], answer: 0 },
+      { id: 2, q: "Having sharp corners, points, or clear angles rather than smooth curves is:", options: ["curvy", "round", "angular", "flat"], answer: 2 },
+      { id: 3, q: "Allowing light to pass through so that objects behind can be clearly seen (like clear window glass) is:", options: ["opaque", "transparent", "brittle", "heavy"], answer: 1 },
+      { id: 4, q: "A temporary job or work placement in which students or recent graduates gain practical experience is an:", options: ["examination", "internship", "emphasis", "accredited degree"], answer: 1 },
+      { id: 5, q: "An opening in a wall fitted with glass to admit light and air into a room is a:", options: ["door", "window", "stairwell", "vestibule"], answer: 1 },
+      { id: 6, q: "A closed, flat polygon with three straight sides and three angles is a:", options: ["square", "triangle", "oval", "circle"], answer: 1 },
+      { id: 7, q: "Architects ________ enroll in continuing education programs to keep up with rapidly changing technology.", options: ["should", "shouldn't", "couldn't", "mustn't"], answer: 0 },
+      { id: 8, q: "________ round windows have no sharp corners, they are much easier to clean.", options: ["Because", "Although", "However", "Despite"], answer: 0 },
+      { id: 9, q: "A room in a house equipped with machines for washing and drying clothes is a:", options: ["bathroom", "laundry room", "bedroom", "basement"], answer: 1 },
+      { id: 10, q: "________ geometry is a branch of mathematics that studies points, lines, segments, and angles.", options: ["A", "An", "The", "— (no article)"], answer: 3 },
+      { id: 11, q: "Neither the skylight ________ the basement window was large enough to meet the new building code.", options: ["or", "nor", "and", "but"], answer: 1 },
+      { id: 12, q: "A building or house where people live is called a:", options: ["residence", "parking structure", "warehouse", "clinic"], answer: 0 },
+      { id: 13, q: "Weighing very little and easy to lift or transport (the opposite of heavy) is:", options: ["heavy", "lightweight", "rigid", "brittle"], answer: 1 },
+      { id: 14, q: "A strong, durable metal alloy composed mainly of iron and a small percentage of carbon is:", options: ["marble", "steel", "plaster", "porcelain"], answer: 1 },
+      { id: 15, q: "The storage space located directly beneath the roof of a house is the:", options: ["basement", "attic", "garage", "laundry room"], answer: 1 },
+      { id: 16, q: "A moving platform or compartment that carries people and goods between different floors of a building is an:", options: ["stairwell", "elevator", "vestibule", "window"], answer: 1 },
+      { id: 17, q: "The detailed mapping or arrangement of the natural and artificial physical features of an area is its:", options: ["topography", "vegetation", "slope", "acre"], answer: 0 },
+      { id: 18, q: "The science of matter, energy, lighting, and acoustics taught in General Physics is:", options: ["physics", "algebra", "calculus", "trigonometry"], answer: 0 },
+      { id: 19, q: "A formal, official test of a person's knowledge and professional abilities is an:", options: ["internship", "examination", "emphasis", "prerequisite"], answer: 1 },
+      { id: 20, q: "A building where airplanes take off, land, and board passengers is an:", options: ["office building", "airport", "warehouse", "high-rise"], answer: 1 },
+      { id: 21, q: "Flat, thin square or rectangular pieces of baked clay or stone used to cover floors and bathroom walls are:", options: ["tiles", "I-beams", "rebar", "hoses"], answer: 0 },
+      { id: 22, q: "By the time the client arrived at the site, the workers ________ the timber frame.", options: ["already built", "had already built", "have already built", "already build"], answer: 1 },
+      { id: 23, q: "Today's plastics are much ________ and more durable than the brittle plastics of the past.", options: ["flexible", "more flexible", "most flexible", "flexibler"], answer: 1 },
+      { id: 24, q: "Continuing continuously in one direction without bending or curving is:", options: ["round", "straight", "curvy", "asymmetrical"], answer: 1 },
+      { id: 25, q: "Last month, the office lobby ________ into the hallway behind it to create more space.", options: ["expanded", "was expanded", "is expanded", "has expanded"], answer: 1 },
+      { id: 26, q: "The floor of a building that is partly or entirely below ground level is the:", options: ["attic", "basement", "entry hall", "closet"], answer: 1 },
+      { id: 27, q: "Only ________ houses can fit on the neighboring plot because 100 acres must be used for roads.", options: ["a little", "a few", "much", "any"], answer: 1 },
+      { id: 28, q: "Steel rebar ________ inside concrete structures to make them much stronger.", options: ["places", "is placed", "placed", "is placing"], answer: 1 },
+      { id: 29, q: "Panels made of pressed gypsum plaster sandwiched between thick sheets of paper, used to construct interior walls, are:", options: ["timber", "drywall", "marble", "rebar"], answer: 1 },
+      { id: 30, q: "In spoken math, 400 × 1.5 = 600 can be read as \"400 ________ 1.5 comes to 600.\"", options: ["plus", "minus", "times", "divided by"], answer: 2 },
+      { id: 31, q: "The slope at Prairie Grove rises slightly on the north end; ________, the grade is minor and won't be a problem.", options: ["therefore", "however", "because", "unless"], answer: 1 },
+      { id: 32, q: "Land that has been flattened so it has an even, horizontal surface with no slope is:", options: ["hilly", "steep", "level", "rising"], answer: 2 },
+      { id: 33, q: "Architects ________ both artistry and technical knowledge to design safe, attractive buildings.", options: ["needs", "need", "are needing", "has needed"], answer: 1 },
+      { id: 34, q: "You ________ block the emergency fire escapes with boxes; it is strictly against safety laws.", options: ["don't have to", "must not", "might not", "couldn't"], answer: 1 },
+      { id: 35, q: "Courses that must be completed before a student is allowed to enroll in an advanced class are:", options: ["internships", "prerequisites", "examinations", "emphases"], answer: 1 },
+      { id: 36, q: "While the contractor ________ the foundation, it suddenly started to rain heavily.", options: ["poured", "was pouring", "pours", "has poured"], answer: 1 },
+      { id: 37, q: "Able to bend easily without breaking is:", options: ["brittle", "flexible", "rigid", "heavy"], answer: 1 },
+      { id: 38, q: "Not able to be seen through; blocking light completely (like a solid wall) is:", options: ["transparent", "opaque", "elastic", "flexible"], answer: 1 },
+      { id: 39, q: "Darren Fischer ________ several downtown skyscrapers since he graduated from architecture school.", options: ["designs", "designed", "has designed", "is designing"], answer: 2 },
+      { id: 40, q: "Gertrude Willis is the famous architect ________ designed the Finn Museum.", options: ["which", "who", "where", "whom"], answer: 1 },
+
+      { id: 41, q: "What materials ________ you choose if you were designing a portable, lightweight shed?", options: ["will", "would", "do", "did"], answer: 1 },
+      { id: 42, q: "A metric unit of length equal to one hundredth (1/100) of a meter is a:", options: ["kilometer", "centimeter", "kilogram", "liter"], answer: 1 },
+      { id: 43, q: "Having a smooth, level, even surface without slopes or curves is:", options: ["flat", "curvy", "round", "angular"], answer: 0 },
+      { id: 44, q: "A 3D shape with a circular base that tapers smoothly to a single point at the top is a:", options: ["cube", "cone", "sphere", "cuboid"], answer: 1 },
+      { id: 45, q: "An elongated, smooth, rounded shape resembling an egg is an:", options: ["oval", "triangle", "diamond", "rectangle"], answer: 0 },
+      { id: 46, q: "A slope or hillside with a very sharp, almost vertical incline is described as:", options: ["level", "steep", "open", "flat"], answer: 1 },
+      { id: 47, q: "If you ________ length, width, and height in feet, you get the volume in cubic feet.", options: ["multiplied", "multiply", "would multiply", "had multiplied"], answer: 1 },
+      { id: 48, q: "An undergraduate academic degree awarded by a university after completing a standard course of study is a:", options: ["bachelor's degree", "internship", "licensing exam", "prerequisite"], answer: 0 },
+      { id: 49, q: "The geometric figure formed by two rays or lines meeting at a common endpoint (measured in degrees) is an:", options: ["angle", "point", "segment", "acoustics"], answer: 0 },
+      { id: 50, q: "The physical appearance and natural features of an area of land are its:", options: ["landscape", "vegetation", "grade", "foundation"], answer: 0 },
+      { id: 51, q: "With custom window designs, Living Portals ________ create almost any polygon shape you want.", options: ["mustn't", "can", "have", "ought"], answer: 1 },
+      { id: 52, q: "A movable barrier used to open and close an entrance to a building or room is a:", options: ["window", "door", "floor", "hallway"], answer: 1 },
+      { id: 53, q: "A four-sided flat shape with opposite sides equal and four right angles (often longer than it is wide) is a:", options: ["circle", "rectangle", "triangle", "diamond"], answer: 1 },
+      { id: 54, q: "A 3D solid object with six equal square faces is a:", options: ["cube", "cylinder", "dome", "cone"], answer: 0 },
+      { id: 55, q: "Unless you ________ Algebra and Trigonometry first, you cannot enroll in the architecture program.", options: ["complete", "don't complete", "will complete", "completed"], answer: 0 },
+      { id: 56, q: "The movement of thermal energy through building walls, roofs, and windows is called:", options: ["acoustics", "heat flow", "trigonometry", "geometry"], answer: 1 },
+      { id: 57, q: "Wood prepared and cut into beams and planks for use in building frames is called:", options: ["timber", "mortar", "porcelain", "concrete"], answer: 0 },
+      { id: 58, q: "Having identical parts or proportions that mirror each other on opposite sides of a dividing line is:", options: ["asymmetrical", "symmetrical", "curvy", "angular"], answer: 1 },
+      { id: 59, q: "An imperial unit of length equal to 1/12 of a foot (or 2.54 centimeters) is an:", options: ["inch", "yard", "ounce", "acre"], answer: 0 },
+      { id: 60, q: "Having many smooth, flowing bends and rounded lines instead of straight edges is:", options: ["angular", "curvy", "straight", "sharp"], answer: 1 },
+      { id: 61, q: "A small room or enclosed space in a house used for storing clothes and household items is a:", options: ["closet", "living room", "kitchen", "garage"], answer: 0 },
+      { id: 62, q: "Thick rubber hoses and gaskets prevent water from ________ out of plumbing pipes.", options: ["leak", "leaking", "to leak", "leaked"], answer: 1 },
+      { id: 63, q: "A vestibule is a small entrance area ________ visitors wait before entering the main lobby.", options: ["which", "who", "where", "whose"], answer: 2 },
+      { id: 64, q: "A 3D shape with a flat polygonal base and triangular sides that meet at a single point at the top is a:", options: ["pyramid", "cylinder", "sphere", "cuboid"], answer: 0 },
+      { id: 65, q: "A flat surface on a 3D geometric solid is called a:", options: ["face", "corner", "dome", "base"], answer: 0 },
+      { id: 66, q: "The client wants ________ a larger front door and a brighter entry hall in the Deluxe Model.", options: ["have", "to have", "having", "had"], answer: 1 },
+      { id: 67, q: "The system of measurement that uses units like the inch, foot, yard, ounce, and pound is the:", options: ["metric system", "imperial system", "cubic system", "geometric system"], answer: 1 },
+      { id: 68, q: "A straight part of a line that has two distinct endpoints is a:", options: ["point", "segment", "angle", "calculus"], answer: 1 },
+      { id: 69, q: "A strong, lightweight material made from fine glass fibers woven together, used in plumbing and ducts, is:", options: ["fiberglass", "mortar", "timber", "steel"], answer: 0 },
+      { id: 70, q: "To ________ in a subject means to choose it as your primary area of study at a college or university.", options: ["maintain", "major", "license", "accredit"], answer: 1 },
+      { id: 71, q: "They ________ the marble floor tiles yet, so the entryway is still unfinished.", options: ["didn't install", "haven't installed", "don't install", "wasn't installing"], answer: 1 },
+      { id: 72, q: "A straight path extending infinitely in opposite directions with no endpoints is a:", options: ["point", "line", "segment", "angle"], answer: 1 },
+      { id: 73, q: "Rectangular blocks of baked clay used to build fire- and weather-resistant walls are:", options: ["bricks", "tiles", "I-beams", "rebar"], answer: 0 },
+      { id: 74, q: "A 3D shape with two parallel circular bases connected by a curved surface (like \"The Gherkin\" in London) is a:", options: ["pyramid", "cylinder", "cube", "cuboid"], answer: 1 },
+      { id: 75, q: "A strong, hard building material made by mixing cement, sand, gravel, and water is:", options: ["drywall", "concrete", "porcelain", "plaster"], answer: 1 },
+      { id: 76, q: "Could you tell me ________?", options: ["how many bags of cement do we need", "how many bags of cement we need", "do we need how many bags of cement", "how many bags of cement need we"], answer: 1 },
+      { id: 77, q: "Many architects use steel I-beams ________ tall, sturdy office buildings.", options: ["construct", "constructing", "to construct", "constructed"], answer: 2 },
+      { id: 78, q: "A small entrance hall or passage between the outer door and the interior of a building is a:", options: ["vestibule", "conference room", "basement", "garage"], answer: 0 },
+      { id: 79, q: "The point or angle where two lines, edges, or walls meet is a:", options: ["side", "corner", "oval", "circle"], answer: 1 },
+      { id: 80, q: "An exact location in space that has no length, width, or thickness (represented by a dot) is a:", options: ["line", "point", "segment", "angle"], answer: 1 },
+
+      { id: 81, q: "Emergency fire escapes must ________ easily accessible from every floor of the building.", options: ["keep", "be kept", "kept", "being kept"], answer: 1 },
+      { id: 82, q: "The amount of three-dimensional space occupied by an object or substance (measured in cubic feet or liters) is its:", options: ["weight", "volume", "grade", "emphasis"], answer: 1 },
+      { id: 83, q: "A specific area of concentration or specialization within a university degree program is an:", options: ["emphasis", "examination", "internship", "angle"], answer: 0 },
+      { id: 84, q: "A hard, transparent substance made by melting sand, used primarily for windows, is:", options: ["rubber", "glass", "plaster", "marble"], answer: 1 },
+      { id: 85, q: "A room used primarily for preparing and cooking food is the:", options: ["kitchen", "bedroom", "laundry room", "bathroom"], answer: 0 },
+      { id: 86, q: "Traditional bricks ________ from baked clay to resist fire and bad weather.", options: ["make", "are made", "made", "are making"], answer: 1 },
+      { id: 87, q: "A medical facility where sick or injured people receive treatment and care is a:", options: ["warehouse", "hospital", "parking structure", "skyscraper"], answer: 1 },
+      { id: 88, q: "A set of metal stairs attached to the outside of a building for emergency exits is a:", options: ["elevator", "fire escape", "hallway", "lobby"], answer: 1 },
+      { id: 89, q: "An attic is a storage space ________ is located directly under the roof of a house.", options: ["who", "which", "where", "whose"], answer: 1 },
+      { id: 90, q: "In the past, early plastics ________ often brittle, so designers preferred wood and metal.", options: ["are", "were", "have been", "are being"], answer: 1 },
+      { id: 91, q: "Next year, the city ________ Andrea Palomino to design the new international airport.", options: ["hires", "hired", "will hire", "has hired"], answer: 2 },
+      { id: 92, q: "The basic metric unit of length, equal to 100 centimeters or approximately 3.28 feet, is a:", options: ["liter", "meter", "hectare", "gram"], answer: 1 },
+      { id: 93, q: "A metric unit of weight equal to 1,000 grams (or approximately 2.2 pounds) is a:", options: ["kilogram", "tonne", "liter", "centimeter"], answer: 0 },
+      { id: 94, q: "There isn't ________ space in the conference room for twenty-five people.", options: ["many", "enough", "a few", "several"], answer: 1 },
+      { id: 95, q: "A workable paste made of cement, sand, and water used to bind bricks or stones together is:", options: ["rebar", "mortar", "glass", "rubber"], answer: 1 },
+      { id: 96, q: "If you ________ 12 pounds by 2.2, you convert the weight into kilograms.", options: ["divided", "divide", "would divide", "had divided"], answer: 1 },
+      { id: 97, q: "A rounded vault or roof shaped like the upper half of a sphere, commonly placed atop stadiums, is a:", options: ["cone", "dome", "pyramid", "cube"], answer: 1 },
+      { id: 98, q: "A metric unit of land area equal to 10,000 square meters (or 2.47 acres) is a:", options: ["cubic meter", "hectare", "tonne", "centimeter"], answer: 1 },
+      { id: 99, q: "To ________ means to incline or slope upward toward a higher elevation.", options: ["level", "rise", "clear", "survey"], answer: 1 },
+      { id: 100, q: "A large imperial unit of weight equal to 2,000 pounds is a:", options: ["ton", "ounce", "cubic inch", "hectare"], answer: 0 },
+      { id: 101, q: "Tiny loose grains of crushed rock used as an ingredient in concrete and mortar are:", options: ["sand", "timber", "rubber", "porcelain"], answer: 0 },
+      { id: 102, q: "________ architect must attend an accredited institution before applying for a professional license.", options: ["A", "An", "The", "— (no article)"], answer: 1 },
+      { id: 103, q: "Having official legal permission or certification from a governing board to practice as an architect is being:", options: ["accredited", "licensed", "maintained", "lightweight"], answer: 1 },
+      { id: 104, q: "If the Prairie Grove site ________ so hilly, it would be much cheaper to build houses there.", options: ["isn't", "weren't", "won't be", "wouldn't be"], answer: 1 },
+      { id: 105, q: "Right now, the surveyor ________ the steep slopes at the Green Acres site.", options: ["measures", "measured", "is measuring", "has measured"], answer: 2 },
+      { id: 106, q: "The large open area just inside the main entrance of a public or office building is the:", options: ["stairwell", "lobby", "fire escape", "attic"], answer: 1 },
+      { id: 107, q: "The decimal-based system of measurement that uses the meter, liter, and kilogram is the:", options: ["imperial system", "metric system", "linear system", "structural system"], answer: 1 },
+      { id: 108, q: "Concrete that is mixed at a central plant and delivered to a construction site ready to pour is:", options: ["mortar", "ready-mixed concrete", "fiberglass", "timber"], answer: 1 },
+      { id: 109, q: "To become a licensed architect, you ________ pass the standard licensing examinations.", options: ["must", "mustn't", "can't", "wouldn't"], answer: 0 },
+      { id: 110, q: "The result obtained by adding two or more numbers together and dividing by the total number of values is the:", options: ["hundred", "average", "minus", "times"], answer: 1 },
+      { id: 111, q: "An enclosed building or attached space designed for parking vehicles is a:", options: ["closet", "garage", "attic", "kitchen"], answer: 1 },
+      { id: 112, q: "To split a number into equal parts (e.g., 300 ÷ 1.5 = 200) is to use the operation:", options: ["multiplied by", "divided by", "plus", "minus"], answer: 1 },
+      { id: 113, q: "An imperial unit used to measure land area, equal to 43,560 square feet, is an:", options: ["ounce", "acre", "cubic foot", "kilogram"], answer: 1 },
+      { id: 114, q: "Plants, trees, and ground cover growing in a particular area are collectively known as:", options: ["topography", "vegetation", "terrain", "grade"], answer: 1 },
+      { id: 115, q: "Land that has many hills and uneven elevations rather than being flat is described as:", options: ["level", "hilly", "open", "flat"], answer: 1 },
+      { id: 116, q: "Concrete ________ by mixing cement, sand, gravel, and water in the right proportions.", options: ["creates", "is created", "created", "has created"], answer: 1 },
+      { id: 117, q: "To ________ your skills means to keep them up to date and in good condition over time.", options: ["major", "maintain", "survey", "decline"], answer: 1 },
+      { id: 118, q: "A multi-level building designed specifically for storing cars and city vehicles is a:", options: ["parking structure", "residence", "school", "clinic"], answer: 0 },
+      { id: 119, q: "Not having identical sides that mirror each other; unbalanced in arrangement is:", options: ["symmetrical", "asymmetrical", "straight", "flat"], answer: 1 },
+      { id: 120, q: "One acre is equal ________ 43,560 square feet in the imperial measurement system.", options: ["at", "to", "with", "for"], answer: 1 },
+
+      { id: 121, q: "If we ________ the conference room with the restrooms, it will be much closer to the elevator.", options: ["switch", "switched", "will switch", "would switch"], answer: 0 },
+      { id: 122, q: "Able to withstand wear, pressure, or damage over a long period of time is:", options: ["brittle", "durable", "lightweight", "opaque"], answer: 1 },
+      { id: 123, q: "A tough, flexible, waterproof material used for plumbing hoses and leak-preventing gaskets is:", options: ["glass", "rubber", "brick", "marble"], answer: 1 },
+      { id: 124, q: "Transparent plastic windows are usually ________ expensive than traditional glass windows.", options: ["little", "less", "least", "fewer"], answer: 1 },
+      { id: 125, q: "A large room in an office building equipped for meetings and discussions is a:", options: ["conference room", "laundry room", "closet", "basement"], answer: 0 },
+      { id: 126, q: "An imperial unit of length equal to 3 feet or 36 inches is a:", options: ["yard", "foot", "hectare", "centimeter"], answer: 0 },
+      { id: 127, q: "A perfectly round 3D geometric object, like a ball, is a:", options: ["sphere", "pyramid", "cuboid", "cone"], answer: 0 },
+      { id: 128, q: "A heavy structural metal beam with an \"I\"-shaped cross-section, typically made of steel, is an:", options: ["I-beam", "aggregate", "drywall panel", "tile"], answer: 0 },
+      { id: 129, q: "A flat shape with four equal straight sides and four right angles is a:", options: ["rectangle", "square", "triangle", "oval"], answer: 1 },
+      { id: 130, q: "Hard, stiff, and maintaining its shape without bending or stretching easily is:", options: ["flexible", "rigid", "elastic", "lightweight"], answer: 1 },
+      { id: 131, q: "A vertical shaft or enclosed space containing a staircase inside a building is a:", options: ["stairwell", "lobby", "vestibule", "window"], answer: 0 },
+      { id: 132, q: "The branch of mathematics dealing with rates of change and curves, essential for designing complex buildings, is:", options: ["geometry", "calculus", "acoustics", "algebra"], answer: 1 },
+      { id: 133, q: "Able to stretch and return to its original shape afterward (ideal for sealants and gaskets) is:", options: ["rigid", "elastic", "brittle", "heavy"], answer: 1 },
+      { id: 134, q: "Hard, but easily broken, cracked, or shattered when hit or bent is:", options: ["durable", "brittle", "elastic", "flexible"], answer: 1 },
+      { id: 135, q: "A metric unit of volume equal to 61.02 cubic inches (or 1,000 cubic centimeters) is a:", options: ["kilogram", "liter", "meter", "hectare"], answer: 1 },
+      { id: 136, q: "A school or university that meets official quality standards defined by an authorized organization is:", options: ["licensed", "accredited", "brittle", "asymmetrical"], answer: 1 },
+      { id: 137, q: "Which word indicates subtraction in the phrase \"400 acres ________ 100 for roads equals 300 acres\"?", options: ["plus", "less", "times", "multiplied by"], answer: 1 },
+      { id: 138, q: "A smooth, polished natural stone often used for luxury floors, entryways, and staircases is:", options: ["drywall", "marble", "fiberglass", "timber"], answer: 1 },
+      { id: 139, q: "A cuboid is the ________ popular shape for modern residential and commercial buildings.", options: ["more", "most", "much", "very"], answer: 1 },
+      { id: 140, q: "A large commercial building used for storing goods and merchandise before distribution is a:", options: ["hospital", "skyscraper", "warehouse", "residence"], answer: 2 },
+      { id: 141, q: "Look at those dark storm clouds! We ________ delay pouring the ready-mixed concrete today.", options: ["are going to", "did", "have", "would"], answer: 0 },
+      { id: 142, q: "A curved structural opening over a doorway or window that supports weight above it is an:", options: ["arch", "corner", "side", "diamond"], answer: 0 },
+      { id: 143, q: "Steel rods placed inside concrete to strengthen and reinforce the structure are called:", options: ["I-beams", "rebar", "gravel", "slate"], answer: 1 },
+      { id: 144, q: "A four-sided shape oriented with points at the top, bottom, and sides (like a tilted square) is a:", options: ["circle", "diamond", "oval", "arch"], answer: 1 },
+      { id: 145, q: "A narrow passage inside a building that connects different rooms and offices is a:", options: ["hallway", "floor", "fire escape", "garage"], answer: 0 },
+      { id: 146, q: "A very tall, multi-story building commonly found in modern city downtowns is a:", options: ["warehouse", "skyscraper", "residence", "garage"], answer: 1 },
+      { id: 147, q: "An imperial unit of weight equal to 16 ounces (or 0.453 kilograms) is a:", options: ["ton", "pound", "yard", "meter"], answer: 1 },
+      { id: 148, q: "Twenty-five years ago, Gertrude Willis ________ the bronze dome for the Finn City Hall.", options: ["design", "designed", "has designed", "is designing"], answer: 1 },
+      { id: 149, q: "The ancient Egyptian pyramids ________ thousands of years ago without modern machinery.", options: ["built", "were built", "are built", "have built"], answer: 1 },
+      { id: 150, q: "You can calculate the number of cement bags needed by ________ the total weight by the weight of one bag.", options: ["to divide", "dividing", "divide", "divided"], answer: 1 },
+      { id: 151, q: "That is the homeowner ________ kitchen fixtures are made from fine white porcelain.", options: ["who", "which", "whose", "where"], answer: 2 },
+      { id: 152, q: "Short-term or part-time educational courses taken by working adults to keep up with new technology are:", options: ["continuing education", "prerequisites", "bachelor's degrees", "internships"], answer: 0 },
+      { id: 153, q: "She maintained her architectural skills by ________ night classes at an accredited college.", options: ["take", "to take", "taking", "taken"], answer: 2 },
+      { id: 154, q: "The convenient laundry room is located ________ the basement of the Comfort Model home.", options: ["on", "in", "at", "to"], answer: 1 },
+      { id: 155, q: "An imperial unit of length equal to 12 inches (or 1/3 of a yard) is a:", options: ["pound", "foot", "ton", "liter"], answer: 1 },
+      { id: 156, q: "A completely round, flat shape where every point on the edge is the same distance from the center is a:", options: ["oval", "circle", "square", "polygon"], answer: 1 },
+      { id: 157, q: "If you clear all the vegetation off a steep hill, the slope ________ become unstable.", options: ["must", "might", "has to", "ought"], answer: 1 },
+      { id: 158, q: "You ________ mix the concrete yourself because Builder's Choice can deliver ready-mixed concrete to the site.", options: ["must not", "don't have to", "cannot", "shouldn't"], answer: 1 },
+      { id: 159, q: "A hard, white, delicate ceramic material made from baked clay, commonly used for bathroom sinks and fixtures, is:", options: ["porcelain", "steel", "rubber", "sand"], answer: 0 },
+      { id: 160, q: "A box-shaped 3D solid object with six rectangular faces (the most common building shape) is a:", options: ["sphere", "cuboid", "cone", "pyramid"], answer: 1 }
+    ];
+
+    // Section metadata (4 blocks of 40 questions)
+    const SECTIONS = [
+      { id: 1, title: "1-бөлім", range: "1–40 сұрақтар", start: 1, end: 40, subtitle: "Негізгі терминдер, ғимараттар және грамматика" },
+      { id: 2, title: "2-бөлім", range: "41–80 сұрақтар", start: 41, end: 80, subtitle: "Геометриялық пішіндер, өлшемдер және материалдар" },
+      { id: 3, title: "3-бөлім", range: "81–120 сұрақтар", start: 81, end: 120, subtitle: "Құрылыс процесі, жер бедері және есептеулер" },
+      { id: 4, title: "4-бөлім", range: "121–160 сұрақтар", start: 121, end: 160, subtitle: "Материал қасиеттері, конструкция және кәсіби білім" }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = "arch_test_160_state_v1";
+
+    let userProgress = {
+      masteredIds: [],   // array of question IDs answered correctly
+      mistakeIds: [],    // array of question IDs answered wrongly
+      bookmarkIds: [],   // array of bookmarked question IDs
+      sectionBest: {}    // { 1: 35, 2: 40, ... }
+    };
+
+    let appSettings = {
+      mode: "study", // "study" | "exam"
+      sound: true,
+      dark: false
+    };
+
+    // Active Quiz Session State
+    let activeQuiz = {
+      title: "",
+      type: null,          // section id or 'all' | 'mistakes' | 'bookmarks' | 'retry'
+      questions: [],       // array of { id, q, options: [{text, origIdx}], correctIndex }
+      userAnswers: {},     // { sessionIdx: chosenOptionIdx }
+      currentIndex: 0,
+      streak: 0,
+      secondsElapsed: 0,
+      timerInterval: null,
+      isFinished: false
+    };
+
+    let modalConfirmCallback = null;
+
+    // =========================================================================
+    // AUDIO SYNTHESIZER (Web Audio API - No external URLs)
+    // =========================================================================
+    let audioCtx = null;
+    function playSound(type) {
+      if (!appSettings.sound) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === "correct") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "wrong") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.1);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          userProgress = { ...userProgress, ...parsed };
+        }
+        const savedTheme = localStorage.getItem("arch_test_theme");
+        if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          appSettings.dark = true;
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {
+        console.error("Storage load error:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+      } catch (e) {
+        console.error("Storage save error:", e);
+      }
+    }
+
+    function toggleTheme() {
+      appSettings.dark = !appSettings.dark;
+      document.documentElement.classList.toggle("dark", appSettings.dark);
+      localStorage.setItem("arch_test_theme", appSettings.dark ? "dark" : "light");
+      playSound("click");
+    }
+
+    function toggleSound() {
+      appSettings.sound = !appSettings.sound;
+      document.getElementById("soundOnIcon").classList.toggle("hidden", !appSettings.sound);
+      document.getElementById("soundOffIcon").classList.toggle("hidden", appSettings.sound);
+      if (appSettings.sound) playSound("click");
+    }
+
+    function setQuizMode(mode) {
+      appSettings.mode = mode;
+      const studyBtn = document.getElementById("modeStudyBtn");
+      const examBtn = document.getElementById("modeExamBtn");
+
+      if (mode === "study") {
+        studyBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-sm";
+        examBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        examBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm";
+        studyBtn.className = "flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      }
+      playSound("click");
+    }
+
+    // =========================================================================
+    // DASHBOARD RENDERING
+    // =========================================================================
+    function renderDashboard() {
+      // Overall progress
+      const masteredCount = userProgress.masteredIds.length;
+      const pct = Math.round((masteredCount / QUESTIONS_DB.length) * 100);
+      document.getElementById("overallPercentText").textContent = `${pct}%`;
+      document.getElementById("overallProgressBar").style.width = `${pct}%`;
+      document.getElementById("masteredCountText").textContent = masteredCount;
+
+      // Badges
+      document.getElementById("mistakeBadgeCount").textContent = `${userProgress.mistakeIds.length} сұрақ`;
+      document.getElementById("bookmarkBadgeCount").textContent = `${userProgress.bookmarkIds.length} сұрақ`;
+
+      // Render 4 Section Cards
+      const grid = document.getElementById("sectionsGrid");
+      grid.innerHTML = SECTIONS.map((sec) => {
+        const secQuestions = QUESTIONS_DB.filter((q) => q.id >= sec.start && q.id <= sec.end);
+        const secMastered = secQuestions.filter((q) => userProgress.masteredIds.includes(q.id)).length;
+        const secPct = Math.round((secMastered / secQuestions.length) * 100);
+        const bestScore = userProgress.sectionBest[sec.id];
+
+        return `
+          <div onclick="startSectionQuiz(${sec.id})" class="group cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 dark:hover:border-sky-500 p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 font-mono text-xs font-bold border border-sky-200/50 dark:border-sky-800/50">
+                  ${sec.range}
+                </span>
+                ${bestScore !== undefined
+                  ? `<span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">Рекорд: ${bestScore}/40</span>`
+                  : `<span class="text-xs text-slate-400">40 сұрақ</span>`
+                }
+              </div>
+
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-1">
+                ${sec.title}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                ${sec.subtitle}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-500 dark:text-slate-400">Меңгерілді: ${secMastered}/40</span>
+                <span class="font-mono font-bold text-slate-700 dark:text-slate-200">${secPct}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                <div class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: ${secPct}%"></div>
+              </div>
+
+              <div class="w-full py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 group-hover:bg-sky-600 group-hover:text-white text-slate-700 dark:text-slate-200 text-center text-xs font-bold transition-colors">
+                Тестті бастау →
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      filterQuestionBank();
+    }
+
+    function filterQuestionBank() {
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const container = document.getElementById("questionBankList");
+      const letters = ["A", "B", "C", "D"];
+
+      const filtered = QUESTIONS_DB.filter((item) => {
+        if (!query) return true;
+        return (
+          item.q.toLowerCase().includes(query) ||
+          item.options.some((opt) => opt.toLowerCase().includes(query)) ||
+          String(item.id) === query
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="py-6 text-center text-sm text-slate-500">Ештеңе табылмады.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => {
+        const correctText = item.options[item.answer];
+        const isMastered = userProgress.masteredIds.includes(item.id);
+        return `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+            <div class="pr-2">
+              <span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400 mr-1.5">#${item.id}</span>
+              <span class="text-slate-800 dark:text-slate-200 font-medium">${escapeHtml(item.q)}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-bold border border-emerald-200/60 dark:border-emerald-800/50">
+                ${letters[item.answer]}) ${escapeHtml(correctText)}
+              </span>
+              ${isMastered ? `<span title="Меңгерілген" class="text-emerald-500 text-xs">✓</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // QUIZ SESSION LOGIC
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuizSession(rawQuestions, title, type) {
+      const shuffleQ = document.getElementById("shuffleQuestionsCheck").checked;
+      const shuffleOpt = document.getElementById("shuffleOptionsCheck").checked;
+
+      let list = shuffleQ ? shuffleArray(rawQuestions) : [...rawQuestions];
+
+      const prepared = list.map((qObj) => {
+        let indexedOptions = qObj.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === qObj.answer
+        }));
+        if (shuffleOpt) {
+          indexedOptions = shuffleArray(indexedOptions);
+        }
+        const newCorrectIdx = indexedOptions.findIndex((o) => o.isCorrect);
+        return {
+          id: qObj.id,
+          q: qObj.q,
+          options: indexedOptions.map((o) => o.text),
+          correctIndex: newCorrectIdx
+        };
+      });
+
+      clearInterval(activeQuiz.timerInterval);
+      activeQuiz = {
+        title,
+        type,
+        questions: prepared,
+        userAnswers: {},
+        currentIndex: 0,
+        streak: 0,
+        secondsElapsed: 0,
+        timerInterval: null,
+        isFinished: false
+      };
+
+      // Switch views
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("headerHomeBtn").classList.remove("hidden");
+
+      document.getElementById("quizTitleBadge").textContent = title;
+      document.getElementById("quizModeBadge").textContent =
+        appSettings.mode === "study" ? "Оқу режимі" : "Емтихан режимі";
+
+      startTimer();
+      renderQuestion();
+      renderQuestionNavigator();
+      playSound("click");
+    }
+
+    function startSectionQuiz(sectionId) {
+      const sec = SECTIONS.find((s) => s.id === sectionId);
+      if (!sec) return;
+      const qs = QUESTIONS_DB.filter((q) => q.id >= sec.start && q.id <= sec.end);
+      prepareQuizSession(qs, `${sec.title} (${sec.range})`, sectionId);
+    }
+
+    function startSpecialQuiz(kind) {
+      if (kind === "all") {
+        prepareQuizSession(QUESTIONS_DB, "Барлық 160 сұрақ (Марафон)", "all");
+      } else if (kind === "mistakes") {
+        const qs = QUESTIONS_DB.filter((q) => userProgress.mistakeIds.includes(q.id));
+        if (qs.length === 0) {
+          showInfoModal("Қателер табылмады", "Сізде әзірге қате жауап берілген сұрақтар жоқ. Керемет!");
+          return;
+        }
+        prepareQuizSession(qs, `Қатемен жұмыс (${qs.length} сұрақ)`, "mistakes");
+      } else if (kind === "bookmarks") {
+        const qs = QUESTIONS_DB.filter((q) => userProgress.bookmarkIds.includes(q.id));
+        if (qs.length === 0) {
+          showInfoModal("Таңдаулылар бос", "Тест барысында кез келген сұрақтың жоғарғы оң жағындағы «Сақтау» батырмасын басып таңдаулыларға қоса аласыз.");
+          return;
+        }
+        prepareQuizSession(qs, `Таңдаулы сұрақтар (${qs.length} сұрақ)`, "bookmarks");
+      }
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      activeQuiz.timerInterval = setInterval(() => {
+        activeQuiz.secondsElapsed++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById("timerDisplay").textContent = formatTime(activeQuiz.secondsElapsed);
+    }
+
+    function renderQuestion() {
+      const idx = activeQuiz.currentIndex;
+      const total = activeQuiz.questions.length;
+      const qObj = activeQuiz.questions[idx];
+      const chosenIdx = activeQuiz.userAnswers[idx];
+      const isAnswered = chosenIdx !== undefined;
+      const letters = ["A", "B", "C", "D"];
+
+      // Progress & Counters
+      document.getElementById("questionCounterText").textContent = `Сұрақ ${idx + 1} / ${total}`;
+      document.getElementById("originalIdBadge").textContent = `Базадағы №${qObj.id}`;
+      const progressPct = ((idx + 1) / total) * 100;
+      document.getElementById("quizProgressBar").style.width = `${progressPct}%`;
+
+      // Bookmark status
+      const isBookmarked = userProgress.bookmarkIds.includes(qObj.id);
+      const bmBtn = document.getElementById("bookmarkBtn");
+      const bmIcon = document.getElementById("bookmarkIcon");
+      document.getElementById("bookmarkBtnText").textContent = isBookmarked ? "Сақталған" : "Сақтау";
+      if (isBookmarked) {
+        bmBtn.classList.add("bg-amber-50", "dark:bg-amber-950/50", "border-amber-300", "dark:border-amber-700", "text-amber-700", "dark:text-amber-300");
+        bmIcon.setAttribute("fill", "currentColor");
+      } else {
+        bmBtn.classList.remove("bg-amber-50", "dark:bg-amber-950/50", "border-amber-300", "dark:border-amber-700", "text-amber-700", "dark:text-amber-300");
+        bmIcon.setAttribute("fill", "none");
+      }
+
+      // Question text
+      document.getElementById("questionText").textContent = qObj.q;
+
+      // Options rendering
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = qObj.options.map((optText, oIdx) => {
+        let btnClasses = "w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ";
+        let badgeClasses = "w-8 h-8 rounded-xl flex items-center justify-center font-mono font-bold text-sm flex-shrink-0 transition-colors ";
+        let statusIcon = "";
+
+        if (appSettings.mode === "study" && isAnswered) {
+          if (oIdx === qObj.correctIndex) {
+            btnClasses += "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100";
+            badgeClasses += "bg-emerald-500 text-white";
+            statusIcon = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          } else if (oIdx === chosenIdx) {
+            btnClasses += "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-900 dark:text-rose-100";
+            badgeClasses += "bg-rose-500 text-white";
+            statusIcon = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+          } else {
+            btnClasses += "border-slate-200/70 dark:border-slate-800 opacity-55";
+            badgeClasses += "bg-slate-100 dark:bg-slate-800 text-slate-500";
+          }
+        } else if (appSettings.mode === "exam" && isAnswered && oIdx === chosenIdx) {
+          btnClasses += "border-sky-500 bg-sky-50/80 dark:bg-sky-950/40 text-sky-900 dark:text-sky-100 shadow-sm";
+          badgeClasses += "bg-sky-600 text-white";
+        } else {
+          btnClasses += "border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer";
+          badgeClasses += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+        }
+
+        const disabledAttr = (appSettings.mode === "study" && isAnswered) ? "disabled" : "";
+
+        return `
+          <button ${disabledAttr} onclick="selectOption(${oIdx})" class="${btnClasses}">
+            <div class="flex items-center gap-3.5">
+              <span class="${badgeClasses}">${letters[oIdx]}</span>
+              <span class="text-sm sm:text-base font-medium">${escapeHtml(optText)}</span>
+            </div>
+            ${statusIcon}
+          </button>
+        `;
+      }).join("");
+
+      // Feedback banner in Study Mode
+      const feedbackBanner = document.getElementById("feedbackBanner");
+      if (appSettings.mode === "study" && isAnswered) {
+        const isCorrect = chosenIdx === qObj.correctIndex;
+        feedbackBanner.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "dark:bg-emerald-950/50", "dark:border-emerald-800", "dark:text-emerald-100", "bg-rose-50", "border-rose-200", "text-rose-900", "dark:bg-rose-950/50", "dark:border-rose-800", "dark:text-rose-100");
+        if (isCorrect) {
+          feedbackBanner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900", "dark:bg-emerald-950/50", "dark:border-emerald-800", "dark:text-emerald-100");
+          document.getElementById("feedbackIcon").innerHTML = `<span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">✓</span>`;
+          document.getElementById("feedbackTitle").textContent = "Дұрыс жауап!";
+          document.getElementById("feedbackHint").textContent = `Дұрыс нұсқа: ${letters[qObj.correctIndex]}) ${qObj.options[qObj.correctIndex]}`;
+        } else {
+          feedbackBanner.classList.add("bg-rose-50", "border-rose-200", "text-rose-900", "dark:bg-rose-950/50", "dark:border-rose-800", "dark:text-rose-100");
+          document.getElementById("feedbackIcon").innerHTML = `<span class="w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold">✕</span>`;
+          document.getElementById("feedbackTitle").textContent = "Қате жауап!";
+          document.getElementById("feedbackHint").textContent = `Дұрыс жауап: ${letters[qObj.correctIndex]}) ${qObj.options[qObj.correctIndex]}`;
+        }
+      } else {
+        feedbackBanner.classList.add("hidden");
+      }
+
+      // Prev / Next buttons
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("nextBtnText").textContent = idx === total - 1 ? "Аяқтау" : "Келесі";
+    }
+
+    function selectOption(optionIdx) {
+      const idx = activeQuiz.currentIndex;
+      const qObj = activeQuiz.questions[idx];
+
+      // In study mode, lock answer once selected
+      if (appSettings.mode === "study" && activeQuiz.userAnswers[idx] !== undefined) {
+        return;
+      }
+
+      activeQuiz.userAnswers[idx] = optionIdx;
+      const isCorrect = optionIdx === qObj.correctIndex;
+
+      if (appSettings.mode === "study") {
+        if (isCorrect) {
+          playSound("correct");
+          activeQuiz.streak++;
+          recordQuestionOutcome(qObj.id, true);
+        } else {
+          playSound("wrong");
+          activeQuiz.streak = 0;
+          recordQuestionOutcome(qObj.id, false);
+        }
+        updateStreakDisplay();
+      } else {
+        playSound("click");
+      }
+
+      renderQuestion();
+      renderQuestionNavigator();
+    }
+
+    function updateStreakDisplay() {
+      const streakBox = document.getElementById("streakBox");
+      if (activeQuiz.streak >= 2 && appSettings.mode === "study") {
+        streakBox.classList.remove("hidden");
+        document.getElementById("streakCount").textContent = activeQuiz.streak;
+      } else {
+        streakBox.classList.add("hidden");
+      }
+    }
+
+    function recordQuestionOutcome(questionId, isCorrect) {
+      if (isCorrect) {
+        if (!userProgress.masteredIds.includes(questionId)) {
+          userProgress.masteredIds.push(questionId);
+        }
+        userProgress.mistakeIds = userProgress.mistakeIds.filter((id) => id !== questionId);
+      } else {
+        if (!userProgress.mistakeIds.includes(questionId)) {
+          userProgress.mistakeIds.push(questionId);
+        }
+      }
+      saveState();
+    }
+
+    function toggleCurrentBookmark() {
+      const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+      const exists = userProgress.bookmarkIds.includes(qObj.id);
+      if (exists) {
+        userProgress.bookmarkIds = userProgress.bookmarkIds.filter((id) => id !== qObj.id);
+      } else {
+        userProgress.bookmarkIds.push(qObj.id);
+      }
+      saveState();
+      playSound("click");
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeQuiz.currentIndex > 0) {
+        activeQuiz.currentIndex--;
+        playSound("click");
+        renderQuestion();
+        renderQuestionNavigator();
+      }
+    }
+
+    function nextQuestion() {
+      if (activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+        activeQuiz.currentIndex++;
+        playSound("click");
+        renderQuestion();
+        renderQuestionNavigator();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      activeQuiz.currentIndex = idx;
+      playSound("click");
+      renderQuestion();
+      renderQuestionNavigator();
+    }
+
+    function renderQuestionNavigator() {
+      const grid = document.getElementById("questionNavGrid");
+      const answeredCount = Object.keys(activeQuiz.userAnswers).length;
+      document.getElementById("answeredStatsText").textContent = `${answeredCount} / ${activeQuiz.questions.length}`;
+
+      grid.innerHTML = activeQuiz.questions.map((qObj, idx) => {
+        const chosen = activeQuiz.userAnswers[idx];
+        const isCurrent = idx === activeQuiz.currentIndex;
+        let classes = "h-8 rounded-lg font-mono text-xs font-bold transition-all flex items-center justify-center ";
+
+        if (isCurrent) {
+          classes += "ring-2 ring-sky-500 ring-offset-1 dark:ring-offset-slate-900 ";
+        }
+
+        if (chosen === undefined) {
+          classes += isCurrent
+            ? "bg-sky-600 text-white"
+            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700";
+        } else if (appSettings.mode === "study") {
+          if (chosen === qObj.correctIndex) {
+            classes += "bg-emerald-500 text-white";
+          } else {
+            classes += "bg-rose-500 text-white";
+          }
+        } else {
+          classes += "bg-indigo-500 text-white";
+        }
+
+        return `<button onclick="jumpToQuestion(${idx})" class="${classes}">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    // =========================================================================
+    // FINISH QUIZ & RESULTS VIEW
+    // =========================================================================
+    function finishQuiz() {
+      const total = activeQuiz.questions.length;
+      const answeredCount = Object.keys(activeQuiz.userAnswers).length;
+
+      if (answeredCount < total && !activeQuiz.isFinished) {
+        showConfirmModal(
+          "Тестті аяқтау",
+          `Сіз ${total} сұрақтың ${answeredCount}-іне жауап бердіңіз (${total - answeredCount} сұрақ жауапсыз қалды). Тестті дәл қазір аяқтағыңыз келе ме?`,
+          () => finalizeResults()
+        );
+        return;
+      }
+      finalizeResults();
+    }
+
+    function finalizeResults() {
+      clearInterval(activeQuiz.timerInterval);
+      activeQuiz.isFinished = true;
+
+      let correct = 0;
+      let wrong = 0;
+
+      activeQuiz.questions.forEach((qObj, idx) => {
+        const chosen = activeQuiz.userAnswers[idx];
+        const isCorrect = chosen === qObj.correctIndex;
+        if (isCorrect) {
+          correct++;
+          recordQuestionOutcome(qObj.id, true);
+        } else {
+          wrong++;
+          if (chosen !== undefined) {
+            recordQuestionOutcome(qObj.id, false);
+          }
+        }
+      });
+
+      // Update section best record if applicable
+      if (typeof activeQuiz.type === "number") {
+        const prevBest = userProgress.sectionBest[activeQuiz.type] || 0;
+        if (correct > prevBest) {
+          userProgress.sectionBest[activeQuiz.type] = correct;
+        }
+        saveState();
+      }
+
+      const total = activeQuiz.questions.length;
+      const pct = Math.round((correct / total) * 100);
+
+      // Rank & Headline
+      let rank = "Кіші сәулетші / Junior Architect";
+      let headline = "Жақсы бастама! Тағы жаттығып көріңіз.";
+      if (pct >= 90) {
+        rank = "Бас сәулетші / Chief Architect 🏆";
+        headline = "Керемет! Сіз нағыз кәсіби мамансыз!";
+      } else if (pct >= 75) {
+        rank = "Жетекші сәулетші / Senior Architect ⭐";
+        headline = "Өте жақсы нәтиже!";
+      } else if (pct >= 50) {
+        rank = "Жобалаушы инженер / Design Engineer 📐";
+        headline = "Жаман емес, бірақ қателерді пысықтау керек.";
+      }
+
+      document.getElementById("rankBadge").textContent = rank;
+      document.getElementById("resultHeadline").textContent = headline;
+      document.getElementById("finalPercentText").textContent = `${pct}%`;
+      document.getElementById("finalFractionText").textContent = `${correct} / ${total}`;
+      document.getElementById("resCorrectCount").textContent = correct;
+      document.getElementById("resWrongCount").textContent = wrong;
+      document.getElementById("resTimeTaken").textContent = formatTime(activeQuiz.secondsElapsed);
+
+      const retryMistakesBtn = document.getElementById("retryMistakesSessionBtn");
+      if (wrong > 0) {
+        retryMistakesBtn.classList.remove("hidden");
+      } else {
+        retryMistakesBtn.classList.add("hidden");
+      }
+
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultsView").classList.remove("hidden");
+      filterReview("all");
+      playSound("correct");
+    }
+
+    function filterReview(filterType) {
+      // Update filter buttons UI
+      ["all", "wrong", "correct"].forEach((t) => {
+        const btn = document.getElementById(`revFilter${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === filterType) {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+        }
+      });
+
+      const container = document.getElementById("reviewListContainer");
+      const letters = ["A", "B", "C", "D"];
+
+      const items = activeQuiz.questions
+        .map((qObj, idx) => ({
+          qObj,
+          idx,
+          chosen: activeQuiz.userAnswers[idx],
+          isCorrect: activeQuiz.userAnswers[idx] === qObj.correctIndex
+        }))
+        .filter((item) => {
+          if (filterType === "wrong") return !item.isCorrect;
+          if (filterType === "correct") return item.isCorrect;
+          return true;
+        });
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-sm text-slate-500">Бұл санатта сұрақтар жоқ.</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map(({ qObj, idx, chosen, isCorrect }) => {
+        const userAnsText = chosen !== undefined ? `${letters[chosen]}) ${qObj.options[chosen]}` : "Жауап берілмеді";
+        const correctAnsText = `${letters[qObj.correctIndex]}) ${qObj.options[qObj.correctIndex]}`;
+
+        return `
+          <div class="p-4 rounded-2xl border ${isCorrect ? "border-emerald-200/80 dark:border-emerald-800/50 bg-emerald-50/30 dark:bg-emerald-950/20" : "border-rose-200/80 dark:border-rose-800/50 bg-rose-50/30 dark:bg-rose-950/20"}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <p class="text-sm font-bold text-slate-900 dark:text-white">
+                <span class="font-mono text-xs text-slate-500 mr-1">${idx + 1}. (#${qObj.id})</span>
+                ${escapeHtml(qObj.q)}
+              </p>
+              <span class="px-2 py-0.5 rounded text-xs font-bold flex-shrink-0 ${isCorrect ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300"}">
+                ${isCorrect ? "Дұрыс" : "Қате"}
+              </span>
+            </div>
+            <div class="text-xs space-y-1">
+              <p class="${isCorrect ? "text-emerald-700 dark:text-emerald-300" : "text-rose-600 dark:text-rose-400"}">
+                Сіздің жауабыңыз: <strong>${escapeHtml(userAnsText)}</strong>
+              </p>
+              ${!isCorrect ? `<p class="text-emerald-700 dark:text-emerald-300">Дұрыс жауап: <strong>${escapeHtml(correctAnsText)}</strong></p>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function retryCurrentQuiz() {
+      const originalIds = activeQuiz.questions.map((q) => q.id);
+      const rawQs = QUESTIONS_DB.filter((q) => originalIds.includes(q.id));
+      prepareQuizSession(rawQs, activeQuiz.title, activeQuiz.type);
+    }
+
+    function retrySessionMistakes() {
+      const wrongIds = activeQuiz.questions
+        .filter((qObj, idx) => activeQuiz.userAnswers[idx] !== qObj.correctIndex)
+        .map((qObj) => qObj.id);
+      const rawQs = QUESTIONS_DB.filter((q) => wrongIds.includes(q.id));
+      if (rawQs.length > 0) {
+        prepareQuizSession(rawQs, `Қателерді қайталау (${rawQs.length} сұрақ)`, "retry");
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & MODAL HELPERS
+    // =========================================================================
+    function confirmExitQuiz() {
+      if (!document.getElementById("quizView").classList.contains("hidden") && !activeQuiz.isFinished) {
+        showConfirmModal(
+          "Басты бетке оралу",
+          "Ағымдағы тест аяқталмады. Басты бетке шықсаңыз, осы сессияның нәтижесі сақталмайды. Шығуды растайсыз ба?",
+          () => goHome()
+        );
+      } else {
+        goHome();
+      }
+    }
+
+    function goHome() {
+      clearInterval(activeQuiz.timerInterval);
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("resultsView").classList.add("hidden");
+      document.getElementById("headerHomeBtn").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+      renderDashboard();
+    }
+
+    function resetAllProgress() {
+      showConfirmModal(
+        "Прогресті тазарту",
+        "Барлық 160 сұрақ бойынша жиналған статистика, рекордтар және қателер тізімі өшіріледі. Жалғастырасыз ба?",
+        () => {
+          userProgress = { masteredIds: [], mistakeIds: [], bookmarkIds: [], sectionBest: {} };
+          saveState();
+          renderDashboard();
+          playSound("click");
+        }
+      );
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalCancelBtn").classList.remove("hidden");
+      modalConfirmCallback = onConfirm;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function showInfoModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalCancelBtn").classList.add("hidden");
+      modalConfirmCallback = null;
+      document.getElementById("customModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.add("hidden");
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalConfirmCallback;
+      closeModal();
+      if (cb) cb();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Keyboard shortcuts during quiz
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quizView").classList.contains("hidden")) return;
+      if (!document.getElementById("customModal").classList.contains("hidden")) return;
+
+      if (e.key === "ArrowRight") {
+        nextQuestion();
+      } else if (e.key === "ArrowLeft") {
+        prevQuestion();
+      } else if (["1", "2", "3", "4"].includes(e.key)) {
+        selectOption(Number(e.key) - 1);
+      } else if (["a", "b", "c", "d"].includes(e.key.toLowerCase())) {
+        const map = { a: 0, b: 1, c: 2, d: 3 };
+        selectOption(map[e.key.toLowerCase()]);
+      }
+    });
+
+    // Boot application
+    window.onload = function () {
+      loadState();
+      renderDashboard();
+    };
+  </script>
+</body>
+</html>
+```
